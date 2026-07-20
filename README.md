@@ -30,8 +30,8 @@ WHS4 Secure Coding 과제 — 시큐어 코딩이 적용된 중고거래 플랫�
 ## 환경 설정
 
 ```bash
-git clone <YOUR_REPO_URL>
-cd secure-market
+git clone https://github.com/tpoc822/WHS-SecureMarket.git
+cd WHS-SecureMarket
 
 # conda 사용 시
 conda create -n secure_coding python=3.11 -y
