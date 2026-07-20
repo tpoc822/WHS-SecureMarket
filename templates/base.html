@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>중고마켓</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a href="{{ url_for('index') }}" class="brand">🛒 중고마켓</a>
+  {% if user %}
+    <a href="{{ url_for('dashboard') }}">상품목록</a>
+    <a href="{{ url_for('new_product') }}">상품등록</a>
+    <a href="{{ url_for('user_list') }}">사용자</a>
+    <a href="{{ url_for('transfer') }}">송금</a>
+    <a href="{{ url_for('report') }}">신고</a>
+    <a href="{{ url_for('profile') }}">마이페이지</a>
+    {% if user.is_admin %}<a href="{{ url_for('admin') }}" class="admin-link">관리자</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="link-btn">로그아웃 ({{ user.username }})</button>
+    </form>
+  {% else %}
+    <a href="{{ url_for('login') }}">로그인</a>
+    <a href="{{ url_for('register') }}">회원가입</a>
+  {% endif %}
+</nav>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

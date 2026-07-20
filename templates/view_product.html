@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ product.title }}
+    {% if product.status != 'active' %}<span class="badge-blocked">차단됨</span>{% endif %}
+  </h2>
+  <p class="p-price">{{ '{:,}'.format(product.price) }}원</p>
+  <p class="pre-wrap">{{ product.description }}</p>
+  <p>판매자: <a href="{{ url_for('user_detail', user_id=seller.id) }}">{{ seller.username }}</a></p>
+  <div class="btn-row">
+    {% if seller.id != user.id %}
+      <a class="btn" href="{{ url_for('private_chat', user_id=seller.id) }}">판매자와 1:1 채팅</a>
+      <a class="btn" href="{{ url_for('report', type='product', id=product.id) }}">상품 신고</a>
+    {% endif %}
+    {% if seller.id == user.id or user.is_admin %}
+      <a class="btn" href="{{ url_for('edit_product', product_id=product.id) }}">수정</a>
+      <form method="post" action="{{ url_for('delete_product', product_id=product.id) }}" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn danger">삭제</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

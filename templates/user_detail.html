@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ target.username }}
+    {% if target.status != 'active' %}<span class="badge-blocked">휴면</span>{% endif %}</h2>
+  <p class="pre-wrap">{{ target.bio or '소개글이 없습니다.' }}</p>
+  {% if target.id != user.id %}
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('private_chat', user_id=target.id) }}">1:1 채팅</a>
+    <a class="btn" href="{{ url_for('report', type='user', id=target.id) }}">사용자 신고</a>
+  </div>
+  {% endif %}
+</div>
+<h3>판매 중인 상품</h3>
+<div class="product-grid">
+  {% for p in products %}
+  <a class="product-card" href="{{ url_for('view_product', product_id=p.id) }}">
+    <div class="p-title">{{ p.title }}</div>
+    <div class="p-price">{{ '{:,}'.format(p.price) }}원</div>
+  </a>
+  {% else %}<p>판매 중인 상품이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

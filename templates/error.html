@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>오류</h2>
+  <p>{{ message }}</p>
+  <a class="btn" href="{{ url_for('index') }}">홈으로</a>
+</div>
+{% endblock %}

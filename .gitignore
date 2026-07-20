@@ -1,0 +1,5 @@
+market.db
+__pycache__/
+*.pyc
+.env
+nohup.out

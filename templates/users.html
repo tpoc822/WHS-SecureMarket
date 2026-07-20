@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>사용자 조회</h2>
+<form method="get" class="search-form">
+  <input type="text" name="q" value="{{ q }}" placeholder="사용자 검색...">
+  <button type="submit">검색</button>
+</form>
+<div class="card">
+  {% for u in users %}
+    <p><a href="{{ url_for('user_detail', user_id=u.id) }}">{{ u.username }}</a>
+      {% if u.status != 'active' %}<span class="badge-blocked">휴면</span>{% endif %}</p>
+  {% else %}<p>사용자가 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

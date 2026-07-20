@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ other.username }}님과의 1:1 채팅</h2>
+<div class="card">
+  <div id="chat-box" class="chat-box">
+    {% for m in history %}
+      <div class="chat-msg"><strong>{{ m.sender_name }}</strong>: {{ m.content }}</div>
+    {% endfor %}
+  </div>
+  <form id="chat-form" class="chat-form" data-room="{{ room }}">
+    <input type="text" id="chat-input" maxlength="500" placeholder="메시지 입력" autocomplete="off">
+    <button type="submit">전송</button>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

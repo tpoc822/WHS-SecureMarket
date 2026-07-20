@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>전체 상품</h2>
+<form method="get" class="search-form">
+  <input type="text" name="q" value="{{ q }}" placeholder="상품 검색...">
+  <button type="submit">검색</button>
+</form>
+<div class="product-grid">
+  {% for p in products %}
+  <a class="product-card" href="{{ url_for('view_product', product_id=p.id) }}">
+    <div class="p-title">{{ p.title }}</div>
+    <div class="p-price">{{ '{:,}'.format(p.price) }}원</div>
+    <div class="p-seller">판매자: {{ p.seller_name }}</div>
+  </a>
+  {% else %}
+  <p>등록된 상품이 없습니다.</p>
+  {% endfor %}
+</div>
+
+<h2>전체 채팅</h2>
+<div class="card">
+  <div id="chat-box" class="chat-box"></div>
+  <form id="chat-form" class="chat-form" data-room="global">
+    <input type="text" id="chat-input" maxlength="500" placeholder="메시지 입력 (최대 500자)" autocomplete="off">
+    <button type="submit">전송</button>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

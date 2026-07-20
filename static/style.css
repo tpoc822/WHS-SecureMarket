@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { font-family: -apple-system, 'Malgun Gothic', sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+nav { background: #2c3e50; padding: 10px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+nav a, nav .link-btn { color: #ecf0f1; text-decoration: none; font-size: 14px; }
+nav .brand { font-weight: bold; font-size: 16px; }
+nav .admin-link { color: #f39c12; }
+.link-btn { background: none; border: none; cursor: pointer; padding: 0; }
+.inline-form { display: inline; }
+main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.flash { background: #d4edda; border: 1px solid #a3d7ae; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+.card { background: #fff; border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+label { display: block; margin-bottom: 10px; font-size: 14px; }
+input[type=text], input[type=password], input[type=number], textarea, select {
+  width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+button, .btn { background: #2c7be5; color: #fff; border: none; padding: 8px 16px; border-radius: 5px;
+  cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+.btn.danger, button.danger { background: #e74c3c; }
+.btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.search-form { display: flex; gap: 8px; margin-bottom: 14px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.product-card { background: #fff; border-radius: 8px; padding: 14px; text-decoration: none; color: #222;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.p-title { font-weight: 600; margin-bottom: 6px; }
+.p-price { color: #2c7be5; font-weight: bold; }
+.p-seller { font-size: 12px; color: #777; margin-top: 4px; }
+.pre-wrap { white-space: pre-wrap; }
+.badge-blocked { background: #e74c3c; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 10px; }
+.chat-box { height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-bottom: 8px; background: #fafafa; }
+.chat-msg { margin-bottom: 6px; font-size: 14px; word-break: break-all; }
+.chat-form { display: flex; gap: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border-bottom: 1px solid #eee; padding: 8px 6px; text-align: left; }
+.mono { font-family: monospace; font-size: 12px; }

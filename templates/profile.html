@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>마이페이지</h2>
+<div class="card">
+  <p><strong>{{ user.username }}</strong> {% if user.is_admin %}(관리자){% endif %}</p>
+  <p>보유 포인트: <strong>{{ '{:,}'.format(user.balance) }}P</strong></p>
+</div>
+
+<div class="card">
+  <h3>소개글 수정</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="bio">
+    <textarea name="bio" maxlength="500" rows="3">{{ user.bio }}</textarea>
+    <button type="submit">저장</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>비밀번호 변경</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="password">
+    <label>현재 비밀번호 <input type="password" name="current_password" required></label>
+    <label>새 비밀번호 <input type="password" name="new_password" required minlength="8"></label>
+    <button type="submit">변경</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>내 상품</h3>
+  {% for p in my_products %}
+    <p><a href="{{ url_for('view_product', product_id=p.id) }}">{{ p.title }}</a>
+      - {{ '{:,}'.format(p.price) }}원
+      {% if p.status != 'active' %}<span class="badge-blocked">차단됨</span>{% endif %}</p>
+  {% else %}<p>등록한 상품이 없습니다.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h3>최근 송금 내역</h3>
+  {% for t in transfers %}
+    <p>{{ t.sender_name }} → {{ t.receiver_name }}: {{ '{:,}'.format(t.amount) }}P <small>({{ t.created_at }})</small></p>
+  {% else %}<p>송금 내역이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

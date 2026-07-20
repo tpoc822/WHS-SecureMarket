@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>포인트 송금</h2>
+<div class="card">
+  <p>현재 잔액: <strong>{{ '{:,}'.format(user.balance) }}P</strong></p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>받는 사람 (아이디) <input type="text" name="receiver" required></label>
+    <label>금액 <input type="number" name="amount" required min="1"></label>
+    <button type="submit">송금</button>
+  </form>
+</div>
+{% endblock %}
